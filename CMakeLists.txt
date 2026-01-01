@@ -10,6 +10,16 @@ add_executable(nlink_protocol
     nprotocol_extracter.cpp
 )
 
-set(CPACK_PROJECT_NAME ${PROJECT_NAME})
+# Serial port example executable
+add_executable(CH343ANCHOR
+    serial_example.cpp
+    serial_helper.cpp
+    nprotocol_base.cpp
+    nprotocol_extracter.cpp
+)
+
+target_link_libraries(CH343ANCHOR pthread)
+install(TARGETS nlink_protocol CH343ANCHOR
+        RUNTIME DESTINATION bin)
 set(CPACK_PROJECT_VERSION ${PROJECT_VERSION})
 include(CPack)
